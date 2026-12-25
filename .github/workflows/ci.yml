@@ -1,0 +1,32 @@
+name: CI
+on:
+  pull_request:
+permissions: {}
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Add this checkout as the tap
+        run: |
+          # GitHub's Linux runners have Homebrew, but not on the PATH.
+          [ -d /home/linuxbrew/.linuxbrew/bin ] && echo /home/linuxbrew/.linuxbrew/bin >>"$GITHUB_PATH"
+          PATH="$PATH:/home/linuxbrew/.linuxbrew/bin"
+          tap="$(brew --repository)/Library/Taps/parvez/homebrew-macwho"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$GITHUB_WORKSPACE" "$tap"
+      - run: brew style parvez/macwho/macwho
+      - run: brew install parvez/macwho/macwho
+      - run: brew test parvez/macwho/macwho
+      - name: Look up a real address
+        run: macwho 08:EA:40:12:34:56
