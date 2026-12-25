@@ -25,7 +25,7 @@ jobs:
           tap="$(brew --repository)/Library/Taps/parvez/homebrew-macwho"
           mkdir -p "$(dirname "$tap")"
           cp -R "$GITHUB_WORKSPACE" "$tap"
-      - run: brew style parvez/macwho
+      - run: brew style parvez/macwho/macwho
       - run: brew install parvez/macwho/macwho
       - run: brew test parvez/macwho/macwho
       - name: Look up a real address
