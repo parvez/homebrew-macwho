@@ -2,28 +2,28 @@
 class Macwho < Formula
   desc "MAC address lookup: find which company made a network device"
   homepage "https://github.com/parvez/macwho"
-  version "0.5.0"
+  version "0.6.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/parvez/macwho/releases/download/v0.5.0/macwho-darwin-arm64"
-      sha256 "c20e1eabe7e46ab009033311d396ac60fd8de7c1fb8ec83e724b979f460f2191"
+      url "https://github.com/parvez/macwho/releases/download/v0.6.0/macwho-darwin-arm64"
+      sha256 "50be9437171c0bfa900dfe850f8bd9d4dac46e6fa1e8c287e3b32cda843f2dc2"
     end
     on_intel do
-      url "https://github.com/parvez/macwho/releases/download/v0.5.0/macwho-darwin-amd64"
-      sha256 "d69f2fd3013777738bcda7fafade953db9e4c2b6eb24088666b2e38aaa8e7998"
+      url "https://github.com/parvez/macwho/releases/download/v0.6.0/macwho-darwin-amd64"
+      sha256 "e5adfba01e66497edc0870597fe8e4193ff7c9b2a25a131d561f4e4c7473cdf1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/parvez/macwho/releases/download/v0.5.0/macwho-linux-arm64"
-      sha256 "3f95e8a09aecbf89da37fe94c5002bc2550591074e0ddf1d5fed6a3975668011"
+      url "https://github.com/parvez/macwho/releases/download/v0.6.0/macwho-linux-arm64"
+      sha256 "7ab6cc658f98cc985ee4c87c84cf57325490e1552032da16648ca0cfc0c17dd5"
     end
     on_intel do
-      url "https://github.com/parvez/macwho/releases/download/v0.5.0/macwho-linux-amd64"
-      sha256 "04db17afdf12385bb70ba410771318357fdb67d86ab4399ee05f44334db9e2be"
+      url "https://github.com/parvez/macwho/releases/download/v0.6.0/macwho-linux-amd64"
+      sha256 "33ed23c5969bbe009d487a1dee49b561360458cdafb153f5b93111b51a4de957"
     end
   end
 
